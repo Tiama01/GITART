@@ -37,8 +37,7 @@ set(PRIVACY_HTML ${DOC_BINARY_DIR}/privacy.html)
 set(PLUGIN_HTML ${DOC_BINARY_DIR}/plugin.html)
 set(APPDATA_CONF
     ${CMAKE_SOURCE_DIR}/rsrc/linux/com.tiama01.GitArt.appdata.xml.in)
-set(APPDATA
-    ${CMAKE_BINARY_DIR}/rsrc/linux/com.tiama01.GitArt.appdata.xml)
+set(APPDATA ${CMAKE_BINARY_DIR}/rsrc/linux/com.tiama01.GitArt.appdata.xml)
 add_custom_command(
   OUTPUT ${CHANGELOG_HTML} ${ACKNOWLEDGMENTS_HTML} ${PRIVACY_HTML}
          ${PLUGIN_HTML}
@@ -213,9 +212,8 @@ execute_process(COMMAND
 else()
   # Windows and UNIX must be ./ otherwise it is interpreted as absolute path
   if(UNIX)
-    install(
-      FILES ${CMAKE_SOURCE_DIR}/rsrc/linux/com.tiama01.GitArt.desktop
-      DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES ${CMAKE_SOURCE_DIR}/rsrc/linux/com.tiama01.GitArt.desktop
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
     if(${GENERATE_APPDATA})
       install(FILES ${APPDATA} DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
     endif()

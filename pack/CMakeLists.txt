@@ -173,9 +173,8 @@ if(NOT APPLE)
     endforeach()
   endif()
 
-  # libssh2 (submodule) installs its DLL without COMPONENT ${GITART_NAME};
-  # CPack only installs that component, so ship the DLL from GitArt's pack
-  # rules.
+  # libssh2 (submodule) installs its DLL without COMPONENT ${GITART_NAME}; CPack
+  # only installs that component, so ship the DLL from GitArt's pack rules.
   if(GITART_PACK_WIN64
      AND NOT USE_SYSTEM_LIBSSH2
      AND TARGET libssh2_shared)
@@ -282,8 +281,7 @@ if(DEV_BUILD)
 else()
   set(BUILD_TAG "")
 endif()
-set(PACKAGE_FILE_NAME
-    "${GITART_NAME}${PLATFORM}-${GITART_VERSION}${BUILD_TAG}")
+set(PACKAGE_FILE_NAME "${GITART_NAME}${PLATFORM}-${GITART_VERSION}${BUILD_TAG}")
 
 set(CPACK_MONOLITHIC_INSTALL true)
 set(CPACK_INSTALL_CMAKE_PROJECTS ${CMAKE_BINARY_DIR} ${GITART_NAME}

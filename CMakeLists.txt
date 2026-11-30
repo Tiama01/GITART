@@ -2,8 +2,8 @@
 cmake_minimum_required(VERSION 3.19)
 project(GitArt)
 
-# Minimum supported macOS version (matches Qt6's own minimum, and the
-# scintillua submodule, which already pins 11.0).
+# Minimum supported macOS version (matches Qt6's own minimum, and the scintillua
+# submodule, which already pins 11.0).
 set(CMAKE_OSX_DEPLOYMENT_TARGET
     "11.0"
     CACHE STRING "Minimum macOS deployment version")
@@ -17,8 +17,7 @@ set(GITART_VERSION_MAJOR 2)
 set(GITART_VERSION_MINOR 0)
 set(GITART_VERSION_PATCH 0)
 set(GITART_VERSION
-    "${GITART_VERSION_MAJOR}.${GITART_VERSION_MINOR}.${GITART_VERSION_PATCH}"
-)
+    "${GITART_VERSION_MAJOR}.${GITART_VERSION_MINOR}.${GITART_VERSION_PATCH}")
 
 string(TIMESTAMP CURR_YEAR "%Y")
 add_compile_definitions(CURR_YEAR=${CURR_YEAR})

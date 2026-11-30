@@ -14,12 +14,12 @@ target_compile_definitions(gitart-indexer
                            PRIVATE GITART_VERSION="${GITART_VERSION}")
 
 set_target_properties(gitart-indexer PROPERTIES RUNTIME_OUTPUT_DIRECTORY
-                                                 $<TARGET_FILE_DIR:gitart>)
+                                                $<TARGET_FILE_DIR:gitart>)
 
 if(APPLE)
   set_target_properties(
     gitart-indexer PROPERTIES INSTALL_RPATH
-                               "/usr/local/qt;@loader_path/../Frameworks")
+                              "/usr/local/qt;@loader_path/../Frameworks")
 else()
   if(WIN32)
     target_link_libraries(gitart-indexer Dbghelp.lib)
