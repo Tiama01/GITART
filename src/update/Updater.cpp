@@ -376,8 +376,7 @@ bool Updater::install(const DownloadRef &download, QString &error) {
   // Start the relaunch helper.
   QString app = QCoreApplication::applicationFilePath();
   QString pid = QString::number(QCoreApplication::applicationPid());
-  if (!QProcess::startDetached(dir.filePath("gitart-relauncher"),
-                               {app, pid})) {
+  if (!QProcess::startDetached(dir.filePath("gitart-relauncher"), {app, pid})) {
     error = tr("Helper application failed to start");
     return false;
   }
