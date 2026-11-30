@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>@GITTYUP_IDENTIFIER@</id>
+  <id>@GITART_IDENTIFIER@</id>
   <metadata_license>FSFAP</metadata_license>
   <project_license>MIT</project_license>
-  <name>Gittyup</name>
+  <name>GitArt</name>
   <summary>Graphical Git client designed to help you understand and manage your source code history</summary>
-  <developer_name>Gittyup Community</developer_name>
+  <developer_name>GitArt Community</developer_name>
 
   <description>
     <p>Graphical Git client designed to help you understand and manage your source code history</p>
+
+    <p>GitArt is a fork of Gittyup.</p>
 
     <p>Features:</p>
     <ul>
@@ -22,7 +24,7 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">@GITTYUP_IDENTIFIER@.desktop</launchable>
+  <launchable type="desktop-id">@GITART_IDENTIFIER@.desktop</launchable>
 
   <screenshots>
     <screenshot type="default">
@@ -39,14 +41,17 @@
     </screenshot>
   </screenshots>
 
-  <url type="homepage">https://murmele.github.io/Gittyup</url>
-  <url type="vcs-browser">https://github.com/Murmele/Gittyup</url>
-  <url type="bugtracker">https://github.com/Murmele/Gittyup/issues</url>
+  <url type="homepage">https://github.com/Tiama01/GITART</url>
+  <url type="vcs-browser">https://github.com/Tiama01/GITART</url>
+  <url type="bugtracker">https://github.com/Tiama01/GITART/issues</url>
+  <!-- Help/donation links still point at the upstream Gittyup project, since
+       GitArt is based on its engine and does not have its own community
+       channels yet. -->
   <url type="help">https://matrix.to/#/#Gittyup:matrix.org</url>
   <url type="donation">https://liberapay.com/Gittyup/donate</url>
 
   <provides>
-    <binary>gittyup</binary>
+    <binary>gitart</binary>
   </provides>
 
   <releases>

@@ -19,7 +19,7 @@ public:
         // FSEvents reports resolved paths, e.g. /private/var for /var.
         mWorkdir(QFileInfo(repo.workdir().path()).canonicalFilePath()) {
     // Create dispatch queue.
-    mQueue = dispatch_queue_create("com.gittyup.RepositoryWatcher", nullptr);
+    mQueue = dispatch_queue_create("com.gitart.RepositoryWatcher", nullptr);
 
     // Create stream to watch the workdir.
     FSEventStreamContext context = {0, this, nullptr, nullptr, nullptr};

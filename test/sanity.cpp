@@ -19,8 +19,8 @@ private slots:
 };
 
 void TestSanity::sanity() {
-  QCOMPARE(QCoreApplication::applicationName(), QString(GITTYUP_NAME));
-  QCOMPARE(QCoreApplication::applicationVersion(), QString(GITTYUP_VERSION));
+  QCOMPARE(QCoreApplication::applicationName(), QString(GITART_NAME));
+  QCOMPARE(QCoreApplication::applicationVersion(), QString(GITART_VERSION));
 }
 
 TEST_MAIN(TestSanity)

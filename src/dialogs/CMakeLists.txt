@@ -33,8 +33,8 @@ add_library(
   UpdateSubmodulesDialog.cpp)
 
 target_compile_definitions(
-  dialogs PRIVATE GITTYUP_BUILD_DATE="${GITTYUP_BUILD_DATE}"
-                  GITTYUP_BUILD_REVISION="${GITTYUP_BUILD_REVISION}")
+  dialogs PRIVATE GITART_BUILD_DATE="${GITART_BUILD_DATE}"
+                  GITART_BUILD_REVISION="${GITART_BUILD_REVISION}")
 
 target_include_directories(dialogs PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 

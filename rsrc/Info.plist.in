@@ -51,10 +51,10 @@
       <key>NSMenuItem</key>
       <dict>
         <key>default</key>
-        <string>Open in Gittyup</string>
+        <string>Open in GitArt</string>
       </dict>
       <key>NSMessage</key>
-      <string>openInGittyup</string>
+      <string>openInGitArt</string>
       <key>NSRequiredContext</key>
       <dict>
         <key>NSTextContent</key>

@@ -50,11 +50,11 @@ private:
 };
 
 #ifdef Q_OS_LINUX
-class DBusGittyup : public QObject {
+class DBusGitArt : public QObject {
   Q_OBJECT
 
 public:
-  DBusGittyup(QObject *parent = nullptr);
+  DBusGitArt(QObject *parent = nullptr);
 
 public slots:
   Q_SCRIPTABLE void openRepository(const QString &repo);

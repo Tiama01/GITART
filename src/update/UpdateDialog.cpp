@@ -50,7 +50,7 @@ UpdateDialog::UpdateDialog(const QString &platform, const QString &version,
   setAttribute(Qt::WA_DeleteOnClose);
   setWindowTitle(tr("Update %1").arg(appName));
 
-  QIcon icon(":/Gittyup.iconset/icon_128x128.png");
+  QIcon icon(":/GitArt.iconset/icon_128x128.png");
   IconLabel *iconLabel = new IconLabel(icon, 128, 128, this);
 
   QVBoxLayout *iconLayout = new QVBoxLayout;

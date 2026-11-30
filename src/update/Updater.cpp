@@ -104,6 +104,16 @@ Updater::Updater(QObject *parent) : QObject(parent) {
 }
 
 void Updater::update(bool spontaneous) {
+  // TODO: point at GitArt's own release feed once published.
+  // The auto-update check is disabled for now so GitArt does not silently
+  // phone home to the upstream Gittyup repository (kChangelogUrl/kLinkFmt
+  // below still point there) or offer to install a Gittyup build on top of
+  // GitArt.
+  if (!spontaneous)
+    emit upToDate();
+  return;
+
+#if 0
   QNetworkRequest request(kChangelogUrl);
   QNetworkReply *reply = mMgr.get(request);
   connect(reply, &QNetworkReply::finished, [this, spontaneous, reply] {
@@ -193,6 +203,7 @@ void Updater::update(bool spontaneous) {
               }
             });
   });
+#endif
 }
 
 Updater::DownloadRef Updater::download(const QString &link) {
@@ -286,21 +297,21 @@ Updater *Updater::instance() {
 }
 
 #if defined(FLATPAK) || defined(DEBUG_FLATPAK)
-bool Updater::uninstallGittyup(bool system) {
+bool Updater::uninstallGitArt(bool system) {
   QString bash = git::Command::bashPath();
   QString loc = system ? "--system" : "--user";
 
   QStringList args;
   args.append("-c");
   args.append(QString("flatpak-spawn --host flatpak remove -y %1 "
-                      "com.github.Murmele.Gittyup")
+                      "com.tiama01.GitArt")
                   .arg(loc));
   auto *p = new QProcess(this);
 
   p->start(bash, args);
   if (!p->waitForFinished()) {
     const QString es = p->errorString();
-    qDebug() << "Uninstalling Gittyup failed: " + es;
+    qDebug() << "Uninstalling GitArt failed: " + es;
     return false;
   } else {
     qDebug() << "Uninstall: " + p->readAll();
@@ -313,8 +324,8 @@ bool Updater::install(const DownloadRef &download, QString &error) {
   QString path = download->file()->fileName();
 
   // Ignore return value
-  uninstallGittyup(true);
-  uninstallGittyup(false);
+  uninstallGitArt(true);
+  uninstallGitArt(false);
 
   QDir dir(QCoreApplication::applicationDirPath());
   QStringList args;
@@ -338,11 +349,11 @@ bool Updater::install(const DownloadRef &download, QString &error) {
   }
   p->deleteLater();
 
-  auto relauncher_cmd = dir.filePath("gittyup-relauncher");
+  auto relauncher_cmd = dir.filePath("gitart-relauncher");
   Debug("Relauncher command: " << relauncher_cmd);
 
   // Start the relaunch helper.
-  QString app = "flatpak-spawn --host flatpak run com.github.Murmele.Gittyup";
+  QString app = "flatpak-spawn --host flatpak run com.tiama01.GitArt";
   QString pid = QString::number(QCoreApplication::applicationPid());
   if (!QProcess::startDetached(relauncher_cmd, {app, pid})) {
     error = tr("Helper application failed to start");
@@ -365,7 +376,7 @@ bool Updater::install(const DownloadRef &download, QString &error) {
   // Start the relaunch helper.
   QString app = QCoreApplication::applicationFilePath();
   QString pid = QString::number(QCoreApplication::applicationPid());
-  if (!QProcess::startDetached(dir.filePath("gittyup-relauncher"),
+  if (!QProcess::startDetached(dir.filePath("gitart-relauncher"),
                                {app, pid})) {
     error = tr("Helper application failed to start");
     return false;

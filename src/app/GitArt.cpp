@@ -21,8 +21,8 @@ int main(int argc, char *argv[]) {
 
   if (!git::Config::global().isValid()) {
     QMessageBox::warning(
-        nullptr, GITTYUP_NAME,
-        QObject::tr("Your global GIT configuration is invalid, Gittyup won't "
+        nullptr, GITART_NAME,
+        QObject::tr("Your global GIT configuration is invalid, GitArt won't "
                     "run properly until this is fixed"));
   }
 

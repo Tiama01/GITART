@@ -38,18 +38,24 @@ const QString kUrl =
 
 const QString kUrlMatrix = "https://matrix.to/#/#Gittyup:matrix.org";
 
+const QString kUrlGittyup = "https://github.com/Murmele/Gittyup";
+
 const QString kSubtitleFmt = "<h4 style='margin-top: 0px; color: gray'>%2</h4>";
 
 const QString kTextFmt =
     "<p style='white-space: nowrap'><b style='font-size: large'>%1 v%2</b> "
-    "- %3 - %4<br>Copyright © 2021-" +
+    "- %3 - %4<br>Copyright © 2026-" +
+    QString::number(CURR_YEAR) +
+    " GitArt contributors"
+    "<br>Copyright © 2021-" +
     QString::number(CURR_YEAR) +
     " Gittyup contributors"
     "<br>Copyright © 2016-2020 Scientific Toolworks, Inc. and "
-    "contributors</p><p> If you have a question that might benefit the "
-    "community, consider asking it on <a href='%5'>Stack Overflow</a> by "
-    "including 'gittyup' in the tags. Otherwise, contact us at "
-    "<a href='%6'>%6</a> or ask in the matrix channel: <a href='%7'>%7</a>";
+    "contributors</p><p>GitArt is a fork of <a href='%8'>Gittyup</a> by "
+    "Murmele and contributors.</p><p> If you have a question that might "
+    "benefit the community, consider asking it on <a href='%5'>Stack "
+    "Overflow</a> by including 'gittyup' in the tags. Otherwise, contact us "
+    "at <a href='%6'>%6</a> or ask in the matrix channel: <a href='%7'>%7</a>";
 
 const QString kStyleSheet = "h3 {"
                             "  text-decoration: underline"
@@ -70,7 +76,7 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent) {
   setAttribute(Qt::WA_DeleteOnClose);
   setWindowTitle(tr("About %1").arg(name));
 
-  QIcon icon(":/Gittyup.iconset/icon_128x128.png");
+  QIcon icon(":/GitArt.iconset/icon_128x128.png");
   IconLabel *iconLabel = new IconLabel(icon, 128, 128, this);
 
   QIcon title(":/logo-type_light@2x.png");
@@ -86,12 +92,12 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent) {
   left->addWidget(subtitle);
   left->addStretch();
 
-  QString revision = GITTYUP_BUILD_REVISION;
-  QDateTime dateTime = QDateTime::fromString(GITTYUP_BUILD_DATE, Qt::ISODate);
+  QString revision = GITART_BUILD_REVISION;
+  QDateTime dateTime = QDateTime::fromString(GITART_BUILD_DATE, Qt::ISODate);
   QString date =
       dateTime.date().toString(QLocale().dateFormat(QLocale::LongFormat));
   QString text = kTextFmt.arg(name, version, date, revision, kUrl,
-                              kIssueTracker, kUrlMatrix);
+                              kIssueTracker, kUrlMatrix, kUrlGittyup);
   QLabel *label = new QLabel(text, this);
   label->setWordWrap(true);
   label->setTextInteractionFlags(kTextFlags);

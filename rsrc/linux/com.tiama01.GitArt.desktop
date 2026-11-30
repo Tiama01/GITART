@@ -1,10 +1,10 @@
 [Desktop Entry]
 Encoding=UTF-8
-Name=Gittyup
+Name=GitArt
 Comment=Graphical Git client for Windows, Linux and macOS
-Exec=gittyup
-StartupWMClass=com.github.Murmele.Gittyup
-Icon=gittyup
+Exec=gitart
+StartupWMClass=com.tiama01.GitArt
+Icon=gitart
 Terminal=false
 Type=Application
 Categories=Development;
