@@ -1,26 +1,14 @@
-[![Gittyup Status](https://github.com/Murmele/Gittyup/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/Murmele/Gittyup/actions/workflows/build.yml)
-[![Matrix](https://img.shields.io/matrix/Gittyup:matrix.org?label=Matrix%20Chat)](https://matrix.to/#/#Gittyup:matrix.org)
-[![Donate Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/Gittyup/donate)
+[![GitArt Status](https://github.com/Tiama01/GITART/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/Tiama01/GITART/actions/workflows/build.yml)
 
-<a href="https://flathub.org/apps/details/com.github.Murmele.Gittyup">
-<img
-    src="https://flathub.org/assets/badges/flathub-badge-i-en.png"
-    alt="Download Gittyup on Flathub"
-    width="240px"/>
-</a>
-
-Gittyup
+GitArt
 ==================================
 
-Gittyup is a graphical Git client designed to help you understand and manage your source code history. The [latest stable release](https://github.com/Murmele/Gittyup/releases/latest)
-is available either as pre-built flatpak for Linux, 32 / 64 binary for Windows, macOS,
-or can be built from source by following the directions [below](https://github.com/Murmele/Gittyup#how-to-build).
+GitArt is a graphical Git client designed to help you understand and manage your source code history. It is maintained by [Tiama01](https://github.com/Tiama01) as a fork of [Gittyup](https://github.com/Murmele/Gittyup) (itself a continuation of [GitAhead](https://github.com/gitahead/gitahead)), with its own visual identity and theming.
 
-The [latest development version](https://github.com/Murmele/Gittyup/releases/tag/development) is available pre-built as well.
-
-Gittyup is a continuation of the [GitAhead](https://github.com/gitahead/gitahead) client.
+Pre-built binaries (macOS `.dmg`, Windows installer, Linux) are produced automatically by the [GitHub Actions workflow](https://github.com/Tiama01/GITART/actions/workflows/build.yml) on every push to `master` — download them from the **Artifacts** section of the latest successful run. See [INSTALL.md](INSTALL.md) for full build-from-source instructions on macOS, Linux and Windows.
 
 ![Gittyup](https://raw.githubusercontent.com/Murmele/Gittyup/master/rsrc/screenshots/main_dark_orig.png)
+*(screenshot from upstream Gittyup — GitArt's own visual identity is in progress)*
 
 Table of contents
 =================
@@ -31,29 +19,24 @@ Table of contents
    * [Dependencies](#dependencies)
    * [How to Build](#how-to-build)
    * [How to Install](#how-to-install)
-      * [Flatpak from terminal](#flatpak-from-terminal)
    * [How to Contribute](#how-to-contribute)
    * [License](#license)
 <!--te-->
 
 Features
 ---------------
-To get an overview of the current features please have a look at the [GitHub Page](https://murmele.github.io/Gittyup/)
+GitArt inherits all of Gittyup's features (visual commit graph, diff/blame views, branch management, etc.) — see the upstream [GitHub Page](https://murmele.github.io/Gittyup/) for an overview while GitArt's own docs are being written.
 
 How to Get Help
 ---------------
 
-Ask questions about building or using Gittyup on
-[Stack Overflow](http://stackoverflow.com/questions/tagged/gittyup) by
-including the `gittyup` tag. Remember to search for existing questions
-before creating a new one.
+Report GitArt-specific bugs or feature requests by opening an issue in this
+repository's [issue tracker](https://github.com/Tiama01/GITART/issues).
 
-Report bugs in Gittyup by opening an issue in the
-[issue tracker](https://github.com/Murmele/gittyup/issues).
-Remember to search for existing issues before creating a new one.
-
-If you still need help, check out our Matrix channel
-[Gittyup:matrix.org](https://matrix.to/#/#Gittyup:matrix.org).
+For questions about the underlying engine shared with upstream Gittyup, the
+[Stack Overflow `gittyup` tag](http://stackoverflow.com/questions/tagged/gittyup)
+and the [Gittyup Matrix channel](https://matrix.to/#/#Gittyup:matrix.org) are
+good resources — GitArt doesn't have its own community channels yet.
 
 Build Environment
 -----------------
@@ -88,6 +71,8 @@ Note that building `OpenSSL` on Windows requires `Perl` and `NASM`.
 
 How to Build
 ------------
+
+> For a complete, platform-by-platform guide (macOS, Linux, Windows), see [INSTALL.md](INSTALL.md).
 
 **Initialize Submodules**
 
@@ -136,49 +121,15 @@ where `<path-to-qt>` points to the Qt install directory that contains
     ninja
 ```
     
-### A Convenient Shell Script for Ubuntu is available [here](https://raw.githubusercontent.com/Murmele/Gittyup/master/pack/buildUbuntu.sh), and will install all the necessary prerequisites, and build a release version for immediate use.
-
 How to Install
 -----------------
-### Linux
 
-The easiest way to install Gittyup is by using [Flatpak](https://flathub.org/apps/details/com.github.Murmele.Gittyup).
+GitArt isn't published on Flathub, the AUR or Homebrew under its own name yet.
+Until then, the supported way to install it is:
 
-**Arch Linux**
-
-Install the `gittyup` package from the Arch User Repository.
-
-	git clone https://aur.archlinux.org/gittyup.git
-	cd gittyup
-	makepkg -si
-
-Or use an AUR helper.
-Install `gittyup-git` for the VCS build.
-
-### Mac OS
-
-**Homebrew**
-
-Install the `gittyup` cask from [Homebrew](https://formulae.brew.sh/cask/gittyup).
-
-    brew install gittyup
-
-### Flatpak from terminal
-
-If you want a more pure console use, this script run flatpak version disowning the process and silence the output pushing it to /dev/null.
-Just save the script somewhere in your path, for example `/usr/bin` (or `~/.local/bin` if you have exported it), give execution permissions `chmod +x`, and run `gittyup` from your terminal.
-
-```bash
-#!/bin/bash
-DIR=$(dirname "${BASH_SOURCE[0]}")
-function run_disown() {
-    "$@" & disown
-}
-function run_disown_silence(){
-    run_disown "$@" 1>/dev/null 2>/dev/null
-}
-run_disown_silence flatpak run com.github.Murmele.Gittyup
-```
+1. Go to [Actions](https://github.com/Tiama01/GITART/actions/workflows/build.yml) and open the latest successful run on `master`.
+2. Download the artifact for your platform from the **Artifacts** section at the bottom of the run's summary page (`GitArt macos` for the `.dmg`, `GitArt win64` for the installer).
+3. Alternatively, build from source — see [INSTALL.md](INSTALL.md).
 
 How to Contribute
 -----------------
@@ -205,4 +156,4 @@ regressions. These are run using `ctest` in `<build-dir>`.
 License
 -------
 
-Gittyup and its predecessor GitAhead are licensed under the MIT license. See LICENSE.md for details.
+GitArt, its upstream Gittyup, and Gittyup's predecessor GitAhead are all licensed under the MIT license. See LICENSE.md for details.
