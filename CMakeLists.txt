@@ -1,12 +1,14 @@
 # 3.19+: install(FILES $<TARGET_FILE:...>) in pack/CMakeLists.txt (libssh2.dll).
 cmake_minimum_required(VERSION 3.19)
-project(GitArt)
 
 # Minimum supported macOS version (matches Qt6's own minimum, and the scintillua
-# submodule, which already pins 11.0).
+# submodule, which already pins 11.0). Must be set before project() to take
+# effect, otherwise CMake falls back to the build machine's SDK default.
 set(CMAKE_OSX_DEPLOYMENT_TARGET
     "11.0"
     CACHE STRING "Minimum macOS deployment version")
+
+project(GitArt)
 
 # Set name and version.
 set(GITART_NAME "GitArt")
